@@ -134,6 +134,8 @@ A frontend-only bill splitting application for dividing expenses among friends. 
     type: "private",
     images: [
       { src: "/nlc/preview.png", title: "Overview", description: "End-to-end IoT Platform as SaaS — built with Golang, React TypeScript, PostgreSQL, gRPC, Redis, NATS, RabbitMQ, S3, and Kafka." },
+      { src: "/nlc/sys_arch.png", title: "System Architecture", description: "High-level architecture diagram showing microservices, data flow, and integration points." },
+      { src: "/nlc/sol_arch.png", title: "Project Solution Architecture", description: "Example solution architecture for IIoT project." },
       { src: "/nlc/theme.png", title: "Develop Dark-Light Theme for the Application", description: "CSS variable-driven light/dark mode switching for the entire application UI." },
       { src: "/nlc/asset.png", title: "Real-time Asset & Device Monitoring", description: "Real-time device status and parameters via Server-Sent Events (SSE) pushing data from backend to frontend." },
       { src: "/nlc/gateway.png", title: "Data Source Mapping & Protocol Support", description: "Maps asset/device data to multiple sources — REST APIs, Modbus, OPC UA, MQTT, MTConnect, and more." },
@@ -179,10 +181,12 @@ Define fine-grained, **custom permissions** that apply across the platform for c
 ### Tech Stack
 
 - **React** — Frontend UI
-- **Node.js** — Backend services
+- **Golang** — Backend services
 - **PostgreSQL** — Database
-- **MongoDB** — Time-series data
+- **TimescaleDB** — Time-series data
 - **MQTT** — IoT messaging protocol
+- **Kafka** — Message Broker
+- **Goja** — JavaScript Interpreter
     `.trim(),
   },
 ];
