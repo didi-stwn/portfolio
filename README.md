@@ -1,70 +1,64 @@
-# Getting Started with Create React App
+# Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **Live Demo:** [didi-stwn.github.io/portfolio](https://didi-stwn.github.io/portfolio/)
 
-## Available Scripts
+A **React portfolio page** built with `react-markdown` to showcase projects — supporting public projects (FHD iframe preview) and private projects (image slider with zoom lightbox).
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Sidebar + Content Layout** — Project navigation with search filtering by name or tag
+- **Markdown Descriptions** — Each project is written in markdown (rendered via `react-markdown` + `remark-gfm`) for easy editing
+- **Public Projects** — Live FHD (1920×1080) iframe preview scaled down to fit the viewport using `ResizeObserver`
+- **Private Projects** — Image slider with title/description per image; click to open a zoom lightbox with scroll-to-zoom (0.5×–8×) and drag-to-pan
+- **Document Favicon** — Custom SVG document icon in the browser tab
+- **Dynamic Page Title** — Browser title updates to `"Portfolio - [project name]"` based on the active project
+- **Light Mode** — Clean, minimal light theme with responsive layout
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Setup
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+# Install dependencies
+npm install
 
-### `npm test`
+# Start development server
+npm start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Build for production
+npm run build
+```
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+portfolio/
+├── public/
+│   ├── favicon.svg          # Custom document icon
+│   ├── index.html           # App entry HTML
+│   ├── manifest.json
+│   └── nlc/                 # NodeLinx Core project screenshots
+├── src/
+│   ├── components/
+│   │   ├── ProjectDetail.js # Main content: iframe, slider, zoom, markdown
+│   │   └── Sidebar.js       # Project list with search
+│   ├── App.js               # Root layout with search + routing logic
+│   ├── App.css              # All styles (light mode, responsive)
+│   ├── projects.js          # Project data (JS file with template literals)
+│   └── index.js             # React DOM entry
+└── markdown/                # Source markdown files for projects
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Data
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Edit [`src/projects.js`](src/projects.js) to add or update projects. Each project supports:
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Unique identifier |
+| `title` | string | Project display name |
+| `description` | string | Short description shown in sidebar card |
+| `github` | string\|null | GitHub repo URL (null for private repos) |
+| `demo` | string\|null | Live demo URL (null for private projects) |
+| `type` | `"public"`\|`"private"` | Controls whether iframe or image slider is shown |
+| `tags` | string[] | Searchable tags |
+| `images` | `{ src, title, description }[]` | Image slider data (private projects only) |
+| `markdown` | string | Full project description in markdown (use template literals) |
