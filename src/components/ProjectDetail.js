@@ -5,6 +5,12 @@ import remarkGfm from 'remark-gfm';
 const IFRAME_WIDTH = 1920;
 const IFRAME_HEIGHT = 1080;
 
+// Resolve image src for dev (relative) vs production (raw GitHub content)
+const IMAGE_BASE_URL = process.env.NODE_ENV === 'development'
+  ? ''
+  : 'https://raw.githubusercontent.com/didi-stwn/portfolio/refs/heads/gh-pages';
+const resolveSrc = (src) => `${IMAGE_BASE_URL}${src}`;
+
 function ImageZoom({ images, slideIndex, onClose }) {
   const [scale, setScale] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -109,7 +115,7 @@ function ImageZoom({ images, slideIndex, onClose }) {
       <span className="zoom-counter">{slideIndex + 1} / {images.length}</span>
 
       <img
-        src={images[slideIndex].src}
+        src={resolveSrc(images[slideIndex].src)}
         alt={images[slideIndex].title || ''}
         className="zoom-image"
         style={{
@@ -268,7 +274,7 @@ function ProjectDetail({ project }) {
         <div className="project-slider-wrapper">
           <div className="project-slider">
             <img
-              src={images[slideIndex].src}
+              src={resolveSrc(images[slideIndex].src)}
               alt={`${project.title} screenshot ${slideIndex + 1}`}
               onClick={() => setZoomOpen(true)}
               style={{ cursor: 'zoom-in' }}
