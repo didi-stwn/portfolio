@@ -7,7 +7,7 @@ const IFRAME_HEIGHT = 1080;
 
 // Resolve image src for dev (relative) vs production (raw GitHub content)
 const IMAGE_BASE_URL = process.env.NODE_ENV === 'development'
-  ? ''
+  ? '/portfolio'
   : 'https://raw.githubusercontent.com/didi-stwn/portfolio/refs/heads/gh-pages';
 const resolveSrc = (src) => `${IMAGE_BASE_URL}${src}`;
 

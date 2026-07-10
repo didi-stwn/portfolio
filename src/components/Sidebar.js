@@ -1,10 +1,17 @@
 import React from 'react';
 
-function Sidebar({ projects, activeId, onSelect, searchQuery, onSearchChange }) {
+function Sidebar({ projects, activeId, onSelect, searchQuery, onSearchChange, sidebarOpen, onToggleSidebar }) {
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${sidebarOpen ? ' open' : ''}`}>
       <div className="sidebar-header">
-        <h1>Portfolio</h1>
+        <div className="sidebar-header-row">
+          <h1>Portfolio</h1>
+          <button className="sidebar-close" onClick={onToggleSidebar} aria-label="Close project list">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
         <p>{projects.length} project{projects.length !== 1 ? 's' : ''}</p>
       </div>
 
