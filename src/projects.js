@@ -147,7 +147,7 @@ A frontend-only bill splitting application for dividing expenses among friends. 
       { src: "/nlc/public_api.png", title: "Public API & Third-Party Integration using Swagger API", description: "REST APIs exposed for third-party application integration." },
       { src: "/nlc/docs.png", title: "Application Documentation using MDX", description: "MDX-powered documentation system for responsive, interactive technical docs." }
     ],
-    tags: ["iot-platform", "distributed-system", "backend"],
+    tags: ["rnd", "iot-platform", "distributed-system", "backend"],
     markdown: `
 ## NodeLinx Core: The Backbone of Your Industrial IoT Ecosystem
 
@@ -187,6 +187,59 @@ Define fine-grained, **custom permissions** that apply across the platform for c
 - **MQTT** — IoT messaging protocol
 - **Kafka** — Message Broker
 - **Goja** — JavaScript Interpreter
+    `.trim(),
+  },
+  {
+    id: "nodelinx-edge",
+    title: "NodeLinx Edge - IoT Edge Platform",
+    description: "Powerful edge computing platform for industrial environments. Collect and process OT data at the edge.",
+    github: null,
+    demo: null,
+    type: "private",
+    images: [
+      { src: "/nle/overview.png", title: "Overview", description: "End-to-end IoT Edge Platform for collect and process OT data at the edge as SaaS — built with Golang, React TypeScript, PostgreSQL, gRPC, Redis, NATS, and S3." },
+      { src: "/nle/sys_arch.png", title: "System Architecture", description: "High-level architecture diagram showing microservices, data flow, and integration points." },
+      { src: "/nle/sol_arch.png", title: "Project Solution Architecture", description: "Example solution architecture for IIoT project." },
+      { src: "/nle/theme.png", title: "Develop Dark-Light Theme for the Application", description: "CSS variable-driven light/dark mode switching for the entire application UI." },
+      { src: "/nle/connector.png", title: "Connect to Industrial Protocols", description: "Connect seamlessly to industrial protocols, databases, IT systems, and file formats with configurable bidirectional data integration. Supports a wide range of communication protocols." },
+      { src: "/nle/connector_details.png", title: "Protocol Configuration", description: "Configure each protocol to retrieve or push data with protocol-specific settings tailored to its unique requirements." },
+      { src: "/nle/edgeprocessing.png", title: "Custom Data Processing Logic", description: "Create reusable custom data processing logic using JavaScript directly on the platform. Share logic across multiple pipelines to reduce duplication, maintain consistency, and accelerate development with a familiar class-based programming model." },
+      { src: "/nle/cycle.png", title: "Data Processing Pipelines", description: "Create, manage, and customize data processing pipelines through an interactive flowchart interface. Design and modify pipelines effortlessly with an intuitive visual editor." },
+      { src: "/nle/opc_server.png", title: "OPC UA Server", description: "NodeLinx Edge includes a built-in OPC UA Server that provides access to the latest data values via the OPC UA protocol. Configure server settings, manage authentication, and administer client certificates from a centralized interface." },
+      { src: "/nle/uac.png", title: "User Management", description: "Manage users and user groups from a unified interface. Create, edit, delete, and organize accounts, assign permissions, and control access levels with ease." },
+      { src: "/nle/api.png", title: "Public API & Third-Party Integration using Swagger API", description: "REST APIs exposed for third-party application integration." },
+      { src: "/nle/docs.png", title: "Application Documentation using MDX", description: "MDX-powered documentation system for responsive, interactive technical docs." }
+    ],
+    tags: ["rnd", "iot-platform","edge-platform","collect-data", "distributed-system", "backend", "event-driven"],
+    markdown: `
+# NodeLinx Edge: Empowering Edge Intelligence in Industrial Environments
+
+**NodeLinx Edge** is a powerful edge computing platform designed for industrial environments. It transforms raw Operational Technology (OT) data into structured, actionable insights directly at the source, enabling reliable, real-time decision-making while reducing latency and bandwidth usage.
+
+## 🔗 Seamless Connectivity
+
+Connect to a wide range of industrial protocols, databases, IT systems, and file formats through a unified integration platform. NodeLinx Edge enables reliable bidirectional data exchange between OT and IT systems with configurable protocol-specific settings.
+
+## 🧩 Visual Pipeline Designer
+
+Design, manage, and customize data processing pipelines using an intuitive drag-and-drop flowchart editor. Visually connect data sources, processors, and destinations to build complex workflows without writing code.
+
+## 📊 Edge Data Processing & Aggregation
+
+Process and analyze data directly at the edge with built-in aggregation and transformation capabilities. Support for operations such as **Count**, **Average**, **Sum**, **Min/Max**, **Group By**, and more allows users to convert raw industrial data into meaningful insights in real time.
+
+## 💡 Reusable JavaScript Logic
+
+Build reusable processing logic using JavaScript with a familiar object-oriented programming model. Share logic across multiple pipelines to reduce duplication, maintain consistency, and accelerate workflow development.
+
+## 🛠 Built-in OPC UA Server
+
+NodeLinx Edge includes a built-in OPC UA Server that exposes the latest data values through the OPC UA protocol. Configure server settings, authentication, and client certificates from a centralized management interface for secure industrial communication.
+
+## 👥 User & Access Management
+
+Manage users and user groups through a unified administration interface. Configure permissions, assign roles, and control access levels to ensure secure and organized platform management.
+
     `.trim(),
   },
 ];
