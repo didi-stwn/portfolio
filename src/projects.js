@@ -149,36 +149,43 @@ A frontend-only bill splitting application for dividing expenses among friends. 
     ],
     tags: ["rnd", "iot-platform", "distributed-system", "backend"],
     markdown: `
-## NodeLinx Core: The Backbone of Your Industrial IoT Ecosystem
+# NodeLinx Core: The Backbone of Your Industrial IoT Ecosystem
 
 **NodeLinx Core** is a powerful and flexible **Industrial IoT Platform** that brings together seamless system integration, real-time data streaming, a visual UI builder, and custom service development — all in one unified environment.
 
 With full support for **ERP systems**, **databases**, and **REST APIs**, NodeLinx Core enables scalable and smart industrial automation. Built-in **Access Control List (ACL)** functionality empowers administrators to fine-tune user permissions across features and workflows.
 
-### Features
+# Features
 
-#### 📡 Asset Management & Time-Series Streaming
+## 📡 Asset Management & Time-Series Streaming
+
 Connect your machines directly to NodeLinx Core and stream asset data into a time-series database. Monitor operational performance, detect anomalies, and build data-driven strategies with ease.
 
-#### 🗃️ Custom Business Logic with Raw SQL
+## 🗃️ Custom Business Logic with Raw SQL
+
 Connect to your existing databases and write **raw SQL queries** to build custom logic tailored to your business needs. NodeLinx Core gives you full control over how your data is used and transformed.
 
-#### 🛠️ Advanced Logic with JS Services
+## 🛠️ Advanced Logic with JS Services
+
 Build and run **JavaScript-based services** with access to **built-in functions** that interact with all entities in the NodeLinx ecosystem.
 
-#### 🎨 Drag-and-Drop UI Builder
+## 🎨 Drag-and-Drop UI Builder
+
 Design beautiful and functional web-based dashboards using a **visual drag-and-drop interface**. Integrate all your entities — data, services, and logic — into dynamic user interfaces with zero coding.
 
-#### ⚙️ Background Services & Event Listeners
+## ⚙️ Background Services & Event Listeners
+
 Run **services in the background** or trigger them based on specific data changes from connected assets.
 
-#### 🔔 Integrated Notifications
+## 🔔 Integrated Notifications
+
 Send alerts and updates across multiple channels: **FCM**, **MQTT**, **Webhook**, **Email**.
 
-#### 🛡️ Custom Permissions
+## 🛡️ Custom Permissions
+
 Define fine-grained, **custom permissions** that apply across the platform for complete control over user access.
 
-### Tech Stack
+## Tech Stack
 
 - **React** — Frontend UI
 - **Golang** — Backend services
@@ -240,6 +247,13 @@ NodeLinx Edge includes a built-in OPC UA Server that exposes the latest data val
 
 Manage users and user groups through a unified administration interface. Configure permissions, assign roles, and control access levels to ensure secure and organized platform management.
 
+## Tech Stack
+
+- **React** — Frontend UI
+- **Golang** — Backend services
+- **PostgreSQL** — Database
+- **Nats** — Message Broker
+- **Goja** — JavaScript Interpreter
     `.trim(),
   },
 ];
